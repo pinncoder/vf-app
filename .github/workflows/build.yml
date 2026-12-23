@@ -19,5 +19,7 @@ jobs:
       - run: gradle assembleDebug --no-daemon
         working-directory: proj
       - name: Terbitkan APK ke Releases
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "apk-${{ github.run_number }}" proj/app/build/outputs/apk/debug/app-debug.apk --title "APK #${{ github.run_number }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" proj/app/build/outputs/apk/debug/app-debug.apk --title "APK ${{ github.run_number }}" --notes "Install lalu buka Video Factory"
